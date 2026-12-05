@@ -1,35 +1,41 @@
 # Face ID Office
 
-An office attendance system that uses face recognition for check-in and check-out.
+An office attendance system that uses face recognition for check-in and check-out. It stores reference faces, detection images, and attendance records.
 
-**Project context:** Academic project. No longer in active development.
+> **Status** · Academic project · Discontinued
 
 ## Tech Stack
 
-TypeScript, Next.js, NestJS, Python, FastAPI, PostgreSQL, and Redis.
+TypeScript, Next.js, NestJS, Prisma, Python, FastAPI, PostgreSQL, and Redis.
 
 ## Getting Started
 
-Copy [.env.example](.env.example) to `.env` and configure PostgreSQL and Redis. From the repository root, install the workspace dependencies and start the backing services:
+Use Node.js 20, pnpm, Docker Compose, and Python 3.11 with Poetry. Copy the [root environment example](.env.example) to `.env` and configure PostgreSQL and Redis. From the repository root, run:
 
 ```bash
 pnpm install
 docker compose up -d
 ```
 
-Follow the setup guides for the [web app](client/README.md), [API](server/README.md), and [face recognition service](ai/README.md).
+Configure each service from its environment example. Run each application in a separate terminal.
+
+| Service | Setup | Start command from its directory |
+| --- | --- | --- |
+| API | [Environment](server/.env.example) · [Prisma and database setup](server/README.md) | `pnpm dev` |
+| Face recognition | [Environment](ai/.env.example) · [Python setup](ai/README.md) | `poetry run fastapi dev` |
+| Web app | [Environment](client/.env.example) · [Client guide](client/README.md) | `pnpm dev` |
 
 ## Project Structure
 
-- [client/](client/) — Web app.
+- [client/](client/) — Attendance and camera interface.
 - [server/](server/) — Attendance API and image storage.
 - [ai/](ai/) — Face recognition service.
-- [docker-compose.yml](docker-compose.yml) — PostgreSQL and Redis services.
-
-## Original Development Workflow
-
-Development branched from `dev` and used `feature/<module>/<task-name>`, `fix/<module>/<description>`, `hotfix/<module>/<critical-issue>`, `refactor/<module>/<description>`, or `ci/<system>/<task>`. See [commitlint.config.js](commitlint.config.js) for the commit message rules.
+- [docker-compose.yml](docker-compose.yml) — PostgreSQL and Redis.
 
 ## Image Storage
 
-Under `storage/<admin_id>/`, `detection-images/` groups known and unknown detections by camera and session. `profile-images/` stores profile photos by person ID. `face-images/<person_id>/` stores reference photos for each person.
+Under `storage/<admin_id>/`, `detection-images/` groups known and unknown detections by camera and session, `profile-images/` stores profile photos, and `face-images/<person_id>/` stores reference faces.
+
+## Development History
+
+Work branched from `dev`. The original branch prefixes were `feature/`, `fix/`, `hotfix/`, `refactor/`, and `ci/`. [Commit message rules](commitlint.config.js).
